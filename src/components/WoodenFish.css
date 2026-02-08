@@ -1,0 +1,103 @@
+.wooden-fish-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.wooden-fish-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.fish-body {
+  position: relative;
+  width: 200px;
+  height: 160px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+  user-select: none;
+}
+
+.fish-body:active {
+  transform: scale(0.95);
+}
+
+.fish-body.fish-active {
+  animation: fishBounce 0.3s ease;
+}
+
+@keyframes fishBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.fish-pattern {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #d4a574 0%, #c4956a 100%);
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  box-shadow: 
+    inset -10px -10px 20px rgba(0, 0, 0, 0.2),
+    inset 10px 10px 20px rgba(255, 255, 255, 0.1),
+    0 10px 30px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fish-eye {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #2d3436;
+  border-radius: 50%;
+  top: 40px;
+  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.fish-eye-left {
+  left: 45px;
+}
+
+.fish-eye-right {
+  right: 45px;
+}
+
+.fish-mouth {
+  width: 40px;
+  height: 20px;
+  background: #8b5a2b;
+  border-radius: 0 0 20px 20px;
+  margin-top: 50px;
+  box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.fish-shadow {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 15px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.gongde-counter {
+  text-align: center;
+  font-size: 48px;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.volume-slider {
+  margin: 10px 0;
+}

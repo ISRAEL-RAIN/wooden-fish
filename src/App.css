@@ -1,0 +1,498 @@
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.zen-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #1a252f 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.zen-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.03) 0%, transparent 50%);
+  animation: subtleGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes subtleGlow {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.zen-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 30px;
+  background: linear-gradient(145deg, #f5f0e8 0%, #e8e0d5 100%);
+  border-radius: 8px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 1px rgba(139, 90, 43, 0.2);
+  text-align: center;
+  z-index: 1;
+}
+
+.zen-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.02) 2px,
+      rgba(0, 0, 0, 0.02) 4px
+    );
+  pointer-events: none;
+}
+
+.ripple-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.ripple-effect {
+  position: absolute;
+  border: 3px solid rgba(139, 90, 43, 0.3);
+  border-radius: 50%;
+  animation: ripple 0.8s ease-out forwards;
+}
+
+@keyframes ripple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    width: 350px;
+    height: 350px;
+    opacity: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.zen-header {
+  margin-bottom: 30px;
+}
+
+.zen-title {
+  font-size: 28px;
+  font-weight: 400;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  letter-spacing: 8px;
+  font-family: "Kaiti", "STKaiti", "楷体", serif;
+}
+
+.zen-subtitle {
+  font-size: 12px;
+  color: #7f8c8d;
+  letter-spacing: 4px;
+  font-family: "Kaiti", "STKaiti", "楷体", serif;
+}
+
+.zen-count {
+  margin: 30px 0;
+  text-align: center;
+  position: relative;
+}
+
+.zen-count::before,
+.zen-count::after {
+  content: '〰';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #bdc3c7;
+  font-size: 16px;
+}
+
+.zen-count::before {
+  left: 10px;
+}
+
+.zen-count::after {
+  right: 10px;
+}
+
+.count-number {
+  font-size: 72px;
+  font-weight: 300;
+  color: #8b4513;
+  line-height: 1;
+  margin-bottom: 8px;
+  font-family: "Kaiti", "STKaiti", "楷体", serif;
+}
+
+.count-unit {
+  font-size: 16px;
+  color: #7f8c8d;
+  letter-spacing: 6px;
+  font-family: "Kaiti", "STKaiti", "楷体", serif;
+}
+
+.wooden-fish {
+  position: relative;
+  margin: 30px auto;
+  cursor: pointer;
+  user-select: none;
+  width: 200px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fish-body {
+  position: relative;
+  width: 100%;
+  height: 170px;
+  transition: transform 0.15s ease;
+}
+
+.fish-body:active {
+  transform: scale(0.94);
+}
+
+.fish-pattern {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #d4a574 0%, #c19a6b 30%, #a67c52 100%);
+  border-radius: 50% 50% 48% 48% / 62% 62% 38% 38%;
+  box-shadow:
+    inset -15px -15px 30px rgba(0, 0, 0, 0.3),
+    inset 15px 15px 30px rgba(255, 255, 255, 0.1),
+    0 15px 35px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 4px rgba(139, 90, 43, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.fish-pattern::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  right: 10%;
+  bottom: 10%;
+  border-radius: 50% 50% 48% 48% / 62% 62% 38% 38%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+}
+
+.fish-decoration-top {
+  position: absolute;
+  top: 25%;
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent 0%, rgba(139, 90, 43, 0.4) 50%, transparent 100%);
+  border-radius: 2px;
+}
+
+.fish-decoration-bottom {
+  position: absolute;
+  bottom: 35%;
+  width: 85px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, rgba(139, 90, 43, 0.3) 50%, transparent 100%);
+  border-radius: 2px;
+}
+
+.fish-line {
+  position: absolute;
+  width: 55%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(139, 90, 43, 0.5) 50%, transparent 100%);
+  top: 55%;
+}
+
+.fish-eye {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(145deg, #2c3e50 0%, #1a252f 100%);
+  border-radius: 50%;
+  top: 42px;
+  box-shadow:
+    inset 2px 2px 4px rgba(255, 255, 255, 0.15),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.fish-eye-left {
+  left: 45px;
+}
+
+.fish-eye-right {
+  right: 45px;
+}
+
+.fish-mouth {
+  width: 42px;
+  height: 22px;
+  background: linear-gradient(145deg, #6b4423 0%, #4a3115 100%);
+  border-radius: 0 0 22px 22px;
+  margin-top: 55px;
+  box-shadow:
+    inset 0 -8px 16px rgba(0, 0, 0, 0.4),
+    0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fish-shadow {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 18px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(4px);
+}
+
+.click-hint {
+  text-align: center;
+  font-size: 12px;
+  color: #95a5a6;
+  margin-top: 15px;
+  letter-spacing: 2px;
+  font-family: "Kaiti", "STKaiti", "楷体", serif;
+}
+
+.zen-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(139, 90, 43, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-button:hover {
+  transform: scale(1.1);
+  background: rgba(139, 90, 43, 0.1);
+  border-color: rgba(139, 90, 43, 0.5);
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 140px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(139, 90, 43, 0.2);
+  outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d4a574 0%, #c19a6b 100%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.reset-button {
+  padding: 10px 24px;
+  border: 2px solid rgba(139, 90, 43, 0.3);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #7f8c8d;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 3px;
+  font-family: "Kaiti", "STKaiti", "楷体", serif;
+}
+
+.reset-button:hover {
+  color: #8b4513;
+  border-color: rgba(139, 90, 43, 0.5);
+  background: rgba(139, 90, 43, 0.08);
+}
+
+@media (min-width: 768px) {
+  .zen-card {
+    padding: 60px 50px;
+  }
+
+  .zen-title {
+    font-size: 32px;
+    letter-spacing: 12px;
+  }
+
+  .zen-subtitle {
+    font-size: 14px;
+    letter-spacing: 6px;
+  }
+
+  .zen-count {
+    margin: 50px 0;
+  }
+
+  .zen-count::before,
+  .zen-count::after {
+    font-size: 20px;
+  }
+
+  .zen-count::before {
+    left: 20px;
+  }
+
+  .zen-count::after {
+    right: 20px;
+  }
+
+  .count-number {
+    font-size: 96px;
+  }
+
+  .count-unit {
+    font-size: 18px;
+    letter-spacing: 8px;
+  }
+
+  .wooden-fish {
+    width: 240px;
+    margin: 40px auto;
+  }
+
+  .fish-body {
+    height: 200px;
+  }
+
+  .fish-eye {
+    width: 28px;
+    height: 28px;
+    top: 50px;
+  }
+
+  .fish-eye-left {
+    left: 55px;
+  }
+
+  .fish-eye-right {
+    right: 55px;
+  }
+
+  .fish-mouth {
+    width: 50px;
+    height: 26px;
+    margin-top: 65px;
+  }
+
+  .fish-decoration-top {
+    width: 80px;
+  }
+
+  .fish-decoration-bottom {
+    width: 100px;
+  }
+
+  .fish-shadow {
+    width: 180px;
+    height: 22px;
+    bottom: -30px;
+  }
+
+  .click-hint {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+  }
+
+  .zen-controls {
+    margin-top: 50px;
+    gap: 20px;
+  }
+
+  .control-row {
+    gap: 15px;
+  }
+
+  .icon-button {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+
+  .volume-slider {
+    width: 160px;
+  }
+
+  .volume-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  .reset-button {
+    padding: 12px 32px;
+    font-size: 14px;
+    letter-spacing: 4px;
+  }
+}
+
